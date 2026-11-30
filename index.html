@@ -1,0 +1,90 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Media Downloader</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2f6fed">
+<style>
+:root{--bg:#0b0d17;--card:#141729;--tx:#eef0f6;--mut:#9aa2b5;--bd:#262b45;--g1:#5b21b6aa;--g2:#1d4ed899;--ac:#2f6fed;--ok:#16a34a;--er:#dc2626;--wn:#d97706;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:radial-gradient(1.2px 1.2px at 12% 14%,#fff9,transparent),radial-gradient(1px 1px at 78% 9%,#fff8,transparent),radial-gradient(1.2px 1.2px at 40% 26%,#fff7,transparent),radial-gradient(1px 1px at 90% 38%,#fff8,transparent),radial-gradient(1px 1px at 6% 52%,#fff7,transparent),radial-gradient(1.2px 1.2px at 64% 62%,#fff8,transparent),radial-gradient(1px 1px at 28% 80%,#fff7,transparent),radial-gradient(1px 1px at 84% 88%,#fff8,transparent),radial-gradient(110% 45% at 90% -8%,var(--g1),transparent 62%),radial-gradient(90% 40% at 0% 8%,var(--g2),transparent 62%),var(--bg);background-attachment:fixed}
+main{max-width:600px;margin:0 auto;padding:12px 16px 32px;position:relative;z-index:1}h1{font-size:1.3rem;margin:8px 0}h2{font-size:1rem;margin:16px 0 6px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:12px;animation:in .2s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.m{color:var(--mut);font-size:.88rem}.ok{color:var(--ok)}.er{color:var(--er)}
+.r{display:flex;gap:8px;margin-top:10px;align-items:center}.sp{justify-content:space-between}
+button{flex:1;padding:11px;border:0;border-radius:12px;font:inherit;background:var(--bd);color:var(--tx);cursor:pointer}button.p{background:var(--ac);color:#fff}button.s{flex:none;padding:7px 12px;font-size:.9rem}button:disabled{opacity:.5}
+.ch{display:inline-block;padding:9px 18px;margin:4px;border-radius:99px;border:1px solid var(--bd);font-size:.9rem;color:var(--tx)}
+.br{display:flex;justify-content:space-between;align-items:center;margin:6px 0 14px}.br h1{margin:0;font-size:2rem;font-weight:800;line-height:1.05}.br h1 span{display:block;color:#8b5cf6}
+.ib{flex:none;padding:0;border-radius:16px;width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--tx);background:var(--card);color:var(--tx);font-size:1.2rem}
+.gc{border-radius:26px;padding:18px;border:1px solid var(--bd);background:var(--card);box-shadow:0 14px 34px rgba(0,0,0,.25);animation:in .2s ease}
+.pill{display:flex;align-items:center;height:54px;background:#f3f4fa;border-radius:18px;overflow:hidden;padding-inline-start:14px;color:#14171f}
+.pill input[type=text]{flex:1;min-width:0;border:0;background:transparent;color:#14171f;padding:0 10px;height:100%;border-radius:0;outline:0;font:inherit}
+.pill .go{flex:none;width:78px;height:100%;border-radius:0;background:linear-gradient(135deg,#4f46e5,#a21caf);color:#fff;font-weight:600}
+.pill .x{flex:none;width:32px;height:32px;border-radius:50%;background:#dfe2ee;color:#444;padding:0;margin-inline-end:6px}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none}#sky i{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 5px 1px rgba(255,255,255,.55);animation:tw 5s ease-in-out infinite}@keyframes tw{0%,100%{opacity:.12}50%{opacity:.85}}@media(prefers-reduced-motion:reduce){#sky i{animation:none;opacity:.5}}
+.seg{display:flex;background:#0a0c16;border:1px solid var(--bd);border-radius:18px;padding:5px;gap:4px;margin-top:14px}.seg button{border-radius:14px;padding:12px;background:transparent;color:var(--mut)}.seg button.on{background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff}
+.chs{display:flex;flex-wrap:wrap;gap:8px}.sc{max-height:230px;overflow:auto;margin-top:14px;padding:2px}
+.chip{flex:none;border-radius:16px;padding:9px 14px;background:#0a0c16;border:1px solid var(--bd);color:var(--tx)}.chip small{display:block;color:var(--mut);font-size:.7rem}.chip.on{border-color:#a78bfa;background:rgba(124,58,237,.25)}.chip em{font-style:normal;font-size:.72rem;color:#facc15;margin-inline-start:4px}
+.dlb{margin-top:16px;width:100%;padding:15px;border-radius:18px;background:linear-gradient(135deg,#7c3aed,#4f46e5 55%,#2f6fed);color:#fff;font-weight:700;font-size:1.05rem;box-shadow:0 8px 20px rgba(99,70,237,.4)}.dlb:disabled{background:var(--bd);color:var(--mut);box-shadow:none}
+#dr{position:fixed;inset:0;z-index:20}#dr[hidden]{display:none}#dr .ov{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+#dr aside{position:absolute;top:0;bottom:0;inset-inline-start:0;width:76%;max-width:300px;background:var(--card);border-inline-end:1px solid var(--bd);padding:calc(env(safe-area-inset-top,0px) + 18px) 16px 16px;display:flex;flex-direction:column;gap:6px;animation:in .2s ease}
+#dr aside a,#dr aside button{display:flex;gap:10px;align-items:center;flex:none;text-align:start;padding:14px;border-radius:14px;background:transparent;color:var(--tx);text-decoration:none;font:inherit}#dr aside a:active,#dr aside button:active{background:var(--bd)}
+.toast{position:fixed;inset-inline:16px;bottom:90px;z-index:30;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;text-align:center}
+.pls{text-align:center}.sm{margin-top:12px;text-align:center;font-size:.9rem}.bk{display:inline-block;margin:6px 0;color:var(--mut);text-decoration:none}
+.gh{display:flex;justify-content:space-between;align-items:center;padding:6px 14px}.gh span{font-size:1rem}#dr aside button.ar{flex:none;width:30px;height:30px;padding:0;justify-content:center;border-radius:10px;font-size:.8rem;background:var(--bd);transition:transform .2s}#dr aside button.ar[aria-expanded=true]{transform:rotate(180deg)}
+.sub{display:flex;flex-direction:column;gap:4px}.sub[hidden]{display:none}#dr .sub a{padding-inline-start:30px}
+.ask{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0;padding:14px;border-radius:16px;background:linear-gradient(120deg,#4f46e5,#a21caf);color:#fff}
+#dr .ask button{flex:none;background:#fff;color:#4f46e5;padding:8px 16px;border-radius:12px;font-weight:600}
+</style></head><body><div id="sky"></div><main id="v"></main>
+<div id="dr" hidden><div class="ov" data-a="menu"></div><aside><b style="padding:6px 14px 10px;font-size:1.1rem">القائمة</b>
+<div class="gh"><span>السجل</span><button class="ar" data-a="grp" aria-expanded="false" aria-label="فتح السجل">▾</button></div><div class="sub" hidden><a href="#videos" data-a="menu">الفيديوهات</a><a href="#audio" data-a="menu">الصوتيات</a></div>
+<div class="ask"><span>تثبيت التطبيق على هاتفك؟</span><button data-a="install">تثبيت</button></div>
+<button data-a="share">مشاركة التطبيق</button><a href="#about" data-a="menu">حول التطبيق</a></aside></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ST={g(k,d){try{const v=localStorage.getItem('md:'+k);return v?JSON.parse(v):d}catch{return d}},s(k,v){try{localStorage.setItem('md:'+k,JSON.stringify(v))}catch{}}};
+const S={dl:ST.g('dl',[])};
+const save=()=>{ST.s('dl',S.dl)};
+const P={youtube:/(^|\.)(youtube\.com|youtu\.be)$/,instagram:/(^|\.)instagram\.com$/,facebook:/(^|\.)(facebook\.com|fb\.watch)$/,tiktok:/(^|\.)tiktok\.com$/,x:/(^|\.)(x\.com|twitter\.com)$/,pinterest:/(^|\.)(pinterest\.(com|[a-z]{2}|co\.[a-z]{2}|com\.[a-z]{2})|pin\.it)$/,snapchat:/(^|\.)snapchat\.com$/};
+const PN={youtube:'YouTube',instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',x:'X',pinterest:'Pinterest',snapchat:'Snapchat'};
+const E={INVALID_URL:'الرابط غير صالح.',EXTRACT_FAILED:'تعذر جلب معلومات المحتوى من المصدر.'};
+const mb=n=>n?(n/1048576).toFixed(1)+' MB':'—';
+let A={state:'idle'},U='',T='video',SEL='v1080',M='',AU='',DP=null,tm=0,busy=false;
+
+async function analyze(){
+ const t=U.trim();if(!t)return;SEL=T==='audio'?'mp3':'v1080';M='';AU=U;A={state:'loading'};render();
+ let u;try{u=new URL((t.match(/https?:\/\/\S+/i)||[''])[0])}catch{A={state:'error',msg:E.INVALID_URL};return render()}
+ try{
+  const r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})});
+  const d=await r.json();
+  if(d.error==='UNSUPPORTED_PLATFORM')A={state:'unsupported'};
+  else if(d.error)A={state:'error',msg:E[d.error]||d.error};
+  else if(d.status!=='OK')A={state:'error',msg:E[d.status]||d.status};
+  else A={state:'ok',data:d};
+ }catch{A={state:'error',msg:'تعذر الاتصال بالخادم، حاول مجددًا.'}}
+ render();
+}
+
+function startDownload(){
+ const d=A.data,o=opts(),c=o.find(x=>x.k===SEL)||o[0];
+ if(!d)return;
+ const h=SEL.startsWith('v')?SEL.slice(1):'1080';
+ const mode=T==='audio'?'audio':'video';
+ const rawUrl=(U.match(/https?:\/\/\S+/i)||[''])[0];
+ const dlUrl=`/api/download?url=${encodeURIComponent(rawUrl)}&mode=${mode}&h=${h}`;
+ S.dl.unshift({id:Date.now(),title:d.title,platform:d.platform,type:mode,fmt:mode==='audio'?'صوت':h+'p MP4',size:c&&c.f&&c.f.size});
+ save();
+ M='بدأ تجهيز الملف، ستظهر نافذة الحفظ خلال ثوانٍ...';
+ render();
+ const a=document.createElement('a');
+ a.href=dlUrl;
+ a.download='';
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+}
+
+const item=d=>`<div class="c"><div class="r sp"><b>${d.type==='audio'?'🎵':'🎬'} ${esc(d.title)}</b></div>
+<div class="m">${esc(PN[d.platform]||'')} · ${esc(d.fmt)} · ${mb(d.size)}</div>
+<div class="r"><button class="s" data-a="del" data-i="${d.id}">حذف</button></div></div>`;
+const list=(t,ti)=>{const l=S.dl.filter(d=>!t||d.type===t);return `<h1>${ti}</h1>`+(l.length?l.map(item).join(''):`<div class="c m">لا توجد عناصر.</div>`)};
+
+const V={
+home(){const a=A,o=opts(),aud=T==='audio',d=a.data,sel=o.some(x=>x.k===SEL)?SEL:o[0].k;
+ const bad=a.state==='error'||a.state==='unsupported';
